@@ -2,7 +2,7 @@
 
 **A clean-room, keyboard-first issue tracker.** Built as Round 1 proof for the [haX.baby Clone Hackathon](https://hax.baby/clone): a working answer to "show us how you would rebuild a great piece of software."
 
-Live: https://cadence-clone.pages.dev · Plan: [`docs/plan.html`](docs/plan.html)
+Live: https://cadence-clone.pages.dev · 60-second walkthrough: https://youtu.be/pWwgqtn9nmw · Plan: [`docs/plan.html`](docs/plan.html)
 
 > Clone Hackathon study build. Original name, logo, colours, copy and code. Not affiliated with, endorsed by, or copied from any product. No scraped markup, CSS, JS or assets.
 

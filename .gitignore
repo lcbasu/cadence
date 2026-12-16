@@ -1,0 +1,9 @@
+node_modules
+dist
+test-results
+playwright-report
+.wrangler
+film/out
+film/node_modules
+film/vo11
+.env

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cadence · 60-second walkthrough</title>
+<style>
+@font-face { font-family: "Hedvig Letters Serif"; src: url(assets/fonts/hedvig-letters-serif-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: Inter; src: url(assets/fonts/inter-var.woff2) format("woff2"); font-weight: 100 900; }
+:root {
+  /* Cadence's own tokens (src/styles.css) */
+  --bg: #F4F1EC; --panel: #fff; --fg: #1B1915; --fg-2: #5A554C; --fg-3: #8E887C; --line: #E3DED5; --accent: #E8590C; --accent-soft: #FDE7D8; --good: #2F9E66;
+  --serif: "Hedvig Letters Serif", Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+body { font-family: Inter, sans-serif; color: var(--fg); -webkit-font-smoothing: antialiased; }
+.scene { position: absolute; inset: 0; opacity: 0; visibility: hidden; overflow: hidden; background: radial-gradient(1400px 900px at 70% 0%, #FBEFE5 0%, var(--bg) 60%); will-change: opacity, transform; }
+.abs { position: absolute; }
+mark { background: linear-gradient(transparent 12%, #FDD9BF 12%, #FDD9BF 88%, transparent 88%); background-size: var(--hl-w, 100%) 100%; background-repeat: no-repeat; color: inherit; padding: 0 6px; margin: 0 -3px; }
+
+/* brand */
+.mark { width: 132px; height: 132px; border-radius: 34px; background: var(--accent); display: grid; place-items: center; box-shadow: 0 30px 60px -30px rgb(232 89 12 / .7); }
+.wordmark { font-family: var(--serif); font-size: 150px; letter-spacing: -0.02em; line-height: 1; }
+.sub { font-size: 40px; color: var(--fg-2); font-weight: 500; letter-spacing: -0.01em; }
+.tagline { font-size: 26px; color: var(--fg-3); font-weight: 550; }
+.badge { display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px; border-radius: 999px; background: var(--panel); box-shadow: inset 0 0 0 1.5px var(--line); font-size: 24px; font-weight: 600; color: var(--fg-2); }
+.badge i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+
+/* product scenes: a headline and a window with the real screenshots */
+.head { position: absolute; left: 96px; top: 44px; font-family: var(--serif); font-size: 58px; letter-spacing: -0.012em; line-height: 1.1; }
+.win { position: absolute; left: 233px; top: 150px; width: 1454px; height: 920px; border-radius: 18px; overflow: hidden; background: var(--panel);
+  box-shadow: 0 1px 0 rgb(27 25 21 / .04), 0 60px 120px -60px rgb(27 25 21 / .55), inset 0 0 0 1.5px var(--line); transform-origin: 50% 0; }
+.win .bar { height: 40px; display: flex; align-items: center; gap: 9px; padding: 0 18px; background: #F7F5F1; border-bottom: 1.5px solid var(--line); }
+.win .bar i { width: 13px; height: 13px; border-radius: 50%; background: #DDD7CC; }
+.win .bar span { margin-left: 18px; font-size: 17px; color: var(--fg-3); font-weight: 500; }
+.win .vp { position: relative; width: 1454px; height: 880px; overflow: hidden; }
+.win img { position: absolute; left: 0; top: 0; width: 1454px; height: auto; opacity: 0; transform-origin: 0 0; }
+.keys { position: absolute; right: 233px; top: 40px; transform-origin: 100% 50%; display: flex; gap: 12px; align-items: center; }
+.keycap { min-width: 76px; height: 76px; padding: 0 20px; border-radius: 16px; display: grid; place-items: center; background: var(--fg); color: #fff; font-size: 38px; font-weight: 650;
+  box-shadow: 0 6px 0 #000, 0 30px 50px -20px rgb(0 0 0 / .5); }
+.keylabel { font-size: 26px; font-weight: 600; color: var(--fg-2); margin-left: 8px; background: var(--panel); padding: 10px 18px; border-radius: 12px; box-shadow: inset 0 0 0 1.5px var(--line); }
+
+/* proof */
+.arch { position: absolute; left: 96px; top: 250px; width: 900px; }
+.node { position: absolute; padding: 22px 28px; border-radius: 18px; background: var(--panel); box-shadow: inset 0 0 0 2px var(--line), 0 30px 60px -40px rgb(27 25 21 / .4); font-size: 28px; font-weight: 650; white-space: nowrap; }
+.node small { display: block; font: 500 20px/1.3 Inter, sans-serif; color: var(--fg-3); margin-top: 4px; }
+.node.hot { box-shadow: inset 0 0 0 3px var(--accent), 0 30px 60px -40px rgb(232 89 12 / .6); }
+.wire { position: absolute; height: 3px; background: var(--fg-3); transform-origin: 0 50%; }
+.tests { position: absolute; right: 96px; top: 250px; width: 700px; border-radius: 22px; background: #1B1915; color: #EDE8DF; padding: 34px 40px; font: 500 26px/1.7 ui-monospace, Menlo, monospace; box-shadow: 0 50px 100px -50px rgb(0 0 0 / .7); }
+.tests .ok { color: #6FD39A; } .tests .dim { color: #8E887C; }
+</style>
+</head>
+<body>
+
+<section class="scene" id="s-hook">
+  <div class="abs" id="hk-mark" style="left:894px;top:230px"><div class="mark"><svg width="84" height="84" viewBox="0 0 32 32"><path d="M8 20h4v-8H8zm6 0h4V8h-4zm6 0h4v-5h-4z" fill="#fff"/></svg></div></div>
+  <div class="abs wordmark" id="hk-wm" style="left:0;width:1920px;text-align:center;top:400px">Cadence</div>
+  <div class="abs sub" id="hk-sub" style="left:0;width:1920px;text-align:center;top:590px">A clean-room, <mark id="hk-hl">keyboard-first</mark> issue tracker</div>
+  <div class="abs" id="hk-badge" style="left:0;width:1920px;text-align:center;top:700px"><span class="badge"><i></i>haX.baby Clone Hackathon · Round 1 study build</span></div>
+</section>
+
+<section class="scene" id="s-create"><div class="head">One key to <mark>create</mark></div></section>
+<section class="scene" id="s-triage"><div class="head">Triage without the mouse</div></section>
+<section class="scene" id="s-palette"><div class="head"><mark>⌘K</mark> for everything</div></section>
+<section class="scene" id="s-board"><div class="head">Move work along the board</div></section>
+<section class="scene" id="s-undo"><div class="head">Every change is <mark>undoable</mark></div></section>
+
+<section class="scene" id="s-proof">
+  <div class="head">Built like production software</div>
+  <div class="arch">
+    <div class="node" id="n0" style="left:0;top:0">Keys · palette · drag<small>keys.ts, chords + g-sequences</small></div>
+    <div class="node hot" id="n1" style="left:0;top:190px">reduce(state, action)<small>one pure state machine</small></div>
+    <div class="node" id="n2" style="left:0;top:380px">Undo / redo<small>past · present · future</small></div>
+    <div class="node" id="n3" style="left:470px;top:380px">Versioned storage<small>migrate · back up · recover</small></div>
+    <div class="node" id="n4" style="left:470px;top:190px">Cross-tab sync<small>storage events</small></div>
+    <div class="wire" id="w0" style="left:120px;top:118px;width:72px;transform:rotate(90deg)"></div>
+    <div class="wire" id="w1" style="left:120px;top:308px;width:72px;transform:rotate(90deg)"></div>
+    <div class="wire" id="w2" style="left:372px;top:330px;width:150px;transform:rotate(30deg)"></div>
+    <div class="wire" id="w3" style="left:372px;top:236px;width:98px"></div>
+  </div>
+  <div class="tests" id="tests"></div>
+</section>
+
+<section class="scene" id="s-close">
+  <div class="abs" id="cl-mark" style="left:894px;top:170px"><div class="mark"><svg width="84" height="84" viewBox="0 0 32 32"><path d="M8 20h4v-8H8zm6 0h4V8h-4zm6 0h4v-5h-4z" fill="#fff"/></svg></div></div>
+  <div class="abs wordmark" id="cl-wm" style="left:0;width:1920px;text-align:center;top:340px">Cadence</div>
+  <div class="abs sub" id="cl-url" style="left:0;width:1920px;text-align:center;top:530px"><mark id="cl-hl">cadence-clone.pages.dev</mark></div>
+  <div class="abs tagline" id="cl-repo" style="left:0;width:1920px;text-align:center;top:620px">github.com/lcbasu/cadence · MIT · built by Lokesh Basu</div>
+  <div class="abs" id="cl-badge" style="left:0;width:1920px;text-align:center;top:720px"><span class="badge"><i></i>Clone Hackathon study build · original design · not affiliated with any product</span></div>
+</section>
+
+<script src="vo/durations.js"></script>
+<script src="vo/words.js"></script>
+<script src="film.js"></script>
+</body>
+</html>

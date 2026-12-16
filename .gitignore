@@ -7,3 +7,6 @@ film/out
 film/node_modules
 film/vo11
 .env
+film/vo/*.wav
+film/capture/shots
+film/node_modules

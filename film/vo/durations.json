@@ -1,0 +1,34 @@
+[
+ {
+  "id": "hook",
+  "seconds": 9.22
+ },
+ {
+  "id": "create",
+  "seconds": 5.78
+ },
+ {
+  "id": "triage",
+  "seconds": 10.8
+ },
+ {
+  "id": "palette",
+  "seconds": 3.01
+ },
+ {
+  "id": "board",
+  "seconds": 3.96
+ },
+ {
+  "id": "undo",
+  "seconds": 3.4
+ },
+ {
+  "id": "proof",
+  "seconds": 8.56
+ },
+ {
+  "id": "close",
+  "seconds": 3.99
+ }
+]

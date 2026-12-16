@@ -1,0 +1,53 @@
+{
+ "voice": "ElevenLabs Rachelle (G3Il95iGz0lclzMySk7L), eleven_v3",
+ "scenes": [
+  {
+   "id": "hook",
+   "tag": "excited",
+   "line": "Great software feels instant, because every action is one key away. So for the haX dot baby Clone Hackathon, I rebuilt that feeling from scratch.",
+   "shows": "Brand card: Cadence, clean-room issue tracker"
+  },
+  {
+   "id": "create",
+   "tag": "confident",
+   "line": "Press C, type a title, Command Enter. Saved, before your hands leave the keyboard.",
+   "shows": "Real app: create dialog, typed title, new row + toast"
+  },
+  {
+   "id": "triage",
+   "tag": "warm",
+   "line": "J and K to move. S, P and A for status, priority and owner. Select a few with X, and change them all at once.",
+   "shows": "Real app: focus, status picker, multi-select, bulk priority"
+  },
+  {
+   "id": "palette",
+   "tag": "confident",
+   "line": "Command K finds any command or issue in a few letters.",
+   "shows": "Real app: palette fuzzy search"
+  },
+  {
+   "id": "board",
+   "tag": "cheerful",
+   "line": "On the board, drag a card, or tap a bracket key to move work along.",
+   "shows": "Real app: board, card moved one column"
+  },
+  {
+   "id": "undo",
+   "tag": "calm",
+   "line": "And every change is undoable. Even a delete.",
+   "shows": "Real app: delete toast with Undo, row restored"
+  },
+  {
+   "id": "proof",
+   "tag": "serious",
+   "line": "Under the hood: one pure reducer, versioned local storage, cross-tab sync, and fifty two passing tests.",
+   "shows": "Architecture + real test output"
+  },
+  {
+   "id": "close",
+   "tag": "excited",
+   "line": "Cadence. Clean-room, open source, and live right now!",
+   "shows": "Close card: URL, repo, Clone Hackathon study build"
+  }
+ ]
+}
